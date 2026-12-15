@@ -1,0 +1,2481 @@
+{
+  "actionTypes": {
+    "evaluate-verification-gate": {
+      "apiName": "evaluate-verification-gate",
+      "description": "Runs a specific §9 gate (baseline, additionality, measurement, double-count-key, or leakage) against a pending claim and records the pass/fail result.",
+      "displayName": "Evaluate §9 Verification Gate",
+      "operations": [
+        {
+          "objectTypeApiName": "VerificationGate",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "claimId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "evidenceHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EvidenceHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateResult": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "GateResult",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateType",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateWeight": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GateWeight",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.evaluate-verification-gate",
+      "status": "ACTIVE"
+    },
+    "publish-flowrate-report": {
+      "apiName": "publish-flowrate-report",
+      "description": "Generates and issues a social publication summarizing current flowrate account status and recent verified claims.",
+      "displayName": "Publish Flowrate Report",
+      "operations": [
+        {
+          "objectTypeApiName": "SocialPublication",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "accountId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AccountId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "publicationActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PublicationActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationType",
+          "required": true,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "reachCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ReachCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.publish-flowrate-report",
+      "status": "ACTIVE"
+    },
+    "register-actor-profile": {
+      "apiName": "register-actor-profile",
+      "description": "Registers a new actor (tawami, okibi, toi, yudane, or hikari) in the Energy Order Protocol suite with initial claim counters.",
+      "displayName": "Register Actor Profile",
+      "operations": [
+        {
+          "objectTypeApiName": "ActorProfile",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "actorActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActorActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "actorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "actorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "actorRole": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorRole",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ClaimCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedClaimCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "VerifiedClaimCount",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-actor-profile",
+      "status": "ACTIVE"
+    },
+    "settle-flowrate-account": {
+      "apiName": "settle-flowrate-account",
+      "description": "Recalculates the verified flow total and reward balance for an account by aggregating all verified claims, updating lastAccountedAt.",
+      "displayName": "Settle Flowrate Account",
+      "operations": [
+        {
+          "objectTypeApiName": "FlowrateAccount",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "accountActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AccountActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "accountId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AccountId",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lastAccountedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastAccountedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "orgUnit": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrgUnit",
+          "required": true,
+          "typeClasses": []
+        },
+        "pendingFlowTotal": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PendingFlowTotal",
+          "required": true,
+          "typeClasses": []
+        },
+        "rewardBalance": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RewardBalance",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedFlowTotal": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "VerifiedFlowTotal",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.settle-flowrate-account",
+      "status": "ACTIVE"
+    },
+    "submit-flow-claim": {
+      "apiName": "submit-flow-claim",
+      "description": "Creates a new flow-improvement claim from an actor, validating the submission against the actor's profile and setting status to pending.",
+      "displayName": "Submit Flow Improvement Claim",
+      "operations": [
+        {
+          "objectTypeApiName": "FlowImprovementClaim",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "baselineReference": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BaselineReference",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimId",
+          "required": true,
+          "typeClasses": []
+        },
+        "claimStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClaimStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "claimedFlowDelta": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ClaimedFlowDelta",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lexiconId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LexiconId",
+          "required": false,
+          "typeClasses": []
+        },
+        "measurementMethod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MeasurementMethod",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmittedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittingActor": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubmittingActor",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.submit-flow-claim",
+      "status": "ACTIVE"
+    },
+    "update-lexicon-entry": {
+      "apiName": "update-lexicon-entry",
+      "description": "Updates the definition, category, or version of an existing lexicon entry in the mio kotoba system.",
+      "displayName": "Update Lexicon Entry",
+      "operations": [
+        {
+          "objectTypeApiName": "LexiconEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "category": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Category",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "definition": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Definition",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "lexiconId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LexiconId",
+          "required": true,
+          "typeClasses": []
+        },
+        "term": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Term",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "version": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Version",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-lexicon-entry",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-mio under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "ActorProfile": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "submittingActor",
+          "cardinality": "ONE",
+          "displayName": "submittingActor",
+          "foreignKeyPropertyApiName": "claimId",
+          "linkTypeRid": "ri.FlowImprovementClaim.claim-submitted-by-actor.ActorProfile",
+          "objectTypeApiName": "FlowImprovementClaim",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ActorProfile",
+        "datasources": [],
+        "description": "A profile for an actor in the Energy Order Protocol suite (tawami, okibi, toi, yudane, hikari).",
+        "displayName": "Actor Profile",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "actorId",
+        "properties": {
+          "actorActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActorActive",
+            "rid": "ri.ActorProfile.actorActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorId",
+            "rid": "ri.ActorProfile.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorName",
+            "rid": "ri.ActorProfile.actorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorRole": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorRole",
+            "rid": "ri.ActorProfile.actorRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ClaimCount",
+            "rid": "ri.ActorProfile.claimCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimId",
+            "rid": "ri.ActorProfile.claimId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ActorProfile.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ActorProfile.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ActorProfile.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ActorProfile.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.ActorProfile.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ActorProfile.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ActorProfile.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedClaimCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "VerifiedClaimCount",
+            "rid": "ri.ActorProfile.verifiedClaimCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ActorProfile",
+        "status": "ACTIVE",
+        "titleProperty": "actorId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FlowImprovementClaim": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "submittedClaims",
+          "cardinality": "MANY",
+          "displayName": "submittedClaims",
+          "linkTypeRid": "ri.FlowImprovementClaim.claim-submitted-by-actor.ActorProfile",
+          "objectTypeApiName": "ActorProfile",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "evaluationGates",
+          "cardinality": "MANY",
+          "displayName": "evaluationGates",
+          "linkTypeRid": "ri.FlowImprovementClaim.claim-evaluated-by-gate.VerificationGate",
+          "objectTypeApiName": "VerificationGate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "contributedClaims",
+          "cardinality": "MANY",
+          "displayName": "contributedClaims",
+          "linkTypeRid": "ri.FlowImprovementClaim.verified-claim-feeds-account.FlowrateAccount",
+          "objectTypeApiName": "FlowrateAccount",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "definingEntry",
+          "cardinality": "ONE",
+          "displayName": "definingEntry",
+          "foreignKeyPropertyApiName": "lexiconId",
+          "linkTypeRid": "ri.LexiconEntry.lexicon-defines-claim-term.FlowImprovementClaim",
+          "objectTypeApiName": "LexiconEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FlowImprovementClaim",
+        "datasources": [],
+        "description": "A claim submitted by a suite actor (tawami, okibi, toi, or yudane) asserting a measurable energy-flow improvement.",
+        "displayName": "Flow Improvement Claim",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "claimId",
+        "properties": {
+          "baselineReference": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BaselineReference",
+            "rid": "ri.FlowImprovementClaim.baselineReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimId",
+            "rid": "ri.FlowImprovementClaim.claimId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimStatus",
+            "rid": "ri.FlowImprovementClaim.claimStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimedFlowDelta": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ClaimedFlowDelta",
+            "rid": "ri.FlowImprovementClaim.claimedFlowDelta",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FlowImprovementClaim.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FlowImprovementClaim.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FlowImprovementClaim.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FlowImprovementClaim.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lexiconId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LexiconId",
+            "rid": "ri.FlowImprovementClaim.lexiconId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "measurementMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MeasurementMethod",
+            "rid": "ri.FlowImprovementClaim.measurementMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SubmittedAt",
+            "rid": "ri.FlowImprovementClaim.submittedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittingActor": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubmittingActor",
+            "rid": "ri.FlowImprovementClaim.submittingActor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FlowImprovementClaim.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FlowImprovementClaim.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FlowImprovementClaim",
+        "status": "ACTIVE",
+        "titleProperty": "claimId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FlowrateAccount": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "accountingAccount",
+          "cardinality": "ONE",
+          "displayName": "accountingAccount",
+          "foreignKeyPropertyApiName": "claimId",
+          "linkTypeRid": "ri.FlowImprovementClaim.verified-claim-feeds-account.FlowrateAccount",
+          "objectTypeApiName": "FlowImprovementClaim",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "generatedPublications",
+          "cardinality": "MANY",
+          "displayName": "generatedPublications",
+          "linkTypeRid": "ri.FlowrateAccount.account-generates-publication.SocialPublication",
+          "objectTypeApiName": "SocialPublication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "FlowrateAccount",
+        "datasources": [],
+        "description": "An org-wide Flowrate account that tracks verified useful-flow totals and associated rewards.",
+        "displayName": "Flowrate Account",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "accountId",
+        "properties": {
+          "accountActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AccountActive",
+            "rid": "ri.FlowrateAccount.accountActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "accountId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AccountId",
+            "rid": "ri.FlowrateAccount.accountId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "claimId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimId",
+            "rid": "ri.FlowrateAccount.claimId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FlowrateAccount.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.FlowrateAccount.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.FlowrateAccount.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.FlowrateAccount.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastAccountedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastAccountedAt",
+            "rid": "ri.FlowrateAccount.lastAccountedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "orgUnit": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrgUnit",
+            "rid": "ri.FlowrateAccount.orgUnit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pendingFlowTotal": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "PendingFlowTotal",
+            "rid": "ri.FlowrateAccount.pendingFlowTotal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rewardBalance": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RewardBalance",
+            "rid": "ri.FlowrateAccount.rewardBalance",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.FlowrateAccount.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.FlowrateAccount.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedFlowTotal": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "VerifiedFlowTotal",
+            "rid": "ri.FlowrateAccount.verifiedFlowTotal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.FlowrateAccount",
+        "status": "ACTIVE",
+        "titleProperty": "accountId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "LexiconEntry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "applicableEntries",
+          "cardinality": "MANY",
+          "displayName": "applicableEntries",
+          "linkTypeRid": "ri.LexiconEntry.lexicon-defines-claim-term.FlowImprovementClaim",
+          "objectTypeApiName": "FlowImprovementClaim",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "LexiconEntry",
+        "datasources": [],
+        "description": "A lexicon entry in the mio kotoba system defining a flow-claim term or concept.",
+        "displayName": "Lexicon Entry",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "lexiconId",
+        "properties": {
+          "category": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Category",
+            "rid": "ri.LexiconEntry.category",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.LexiconEntry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "definition": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Definition",
+            "rid": "ri.LexiconEntry.definition",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.LexiconEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.LexiconEntry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.LexiconEntry.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.LexiconEntry.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lexiconId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LexiconId",
+            "rid": "ri.LexiconEntry.lexiconId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "term": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Term",
+            "rid": "ri.LexiconEntry.term",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.LexiconEntry.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.LexiconEntry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "version": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Version",
+            "rid": "ri.LexiconEntry.version",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.LexiconEntry",
+        "status": "ACTIVE",
+        "titleProperty": "lexiconId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SocialPublication": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceAccount",
+          "cardinality": "ONE",
+          "displayName": "sourceAccount",
+          "foreignKeyPropertyApiName": "accountId",
+          "linkTypeRid": "ri.FlowrateAccount.account-generates-publication.SocialPublication",
+          "objectTypeApiName": "FlowrateAccount",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SocialPublication",
+        "datasources": [],
+        "description": "A published social post or report generated from verified flowrate data via the social-publication dependency.",
+        "displayName": "Social Publication",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "publicationId",
+        "properties": {
+          "accountId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AccountId",
+            "rid": "ri.SocialPublication.accountId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentHash",
+            "rid": "ri.SocialPublication.contentHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SocialPublication.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SocialPublication.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SocialPublication.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SocialPublication.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PublicationActive",
+            "rid": "ri.SocialPublication.publicationActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationId",
+            "rid": "ri.SocialPublication.publicationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationType",
+            "rid": "ri.SocialPublication.publicationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.SocialPublication.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reachCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ReachCount",
+            "rid": "ri.SocialPublication.reachCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SocialPublication.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SocialPublication.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SocialPublication",
+        "status": "ACTIVE",
+        "titleProperty": "publicationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "VerificationGate": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "evaluatedClaim",
+          "cardinality": "ONE",
+          "displayName": "evaluatedClaim",
+          "foreignKeyPropertyApiName": "claimId",
+          "linkTypeRid": "ri.FlowImprovementClaim.claim-evaluated-by-gate.VerificationGate",
+          "objectTypeApiName": "FlowImprovementClaim",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "VerificationGate",
+        "datasources": [],
+        "description": "A gate in the §9 verification pipeline that a flow-improvement claim must pass (baseline, additionality, measurement, double-count-key, leakage).",
+        "displayName": "§9 Verification Gate",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "gateId",
+        "properties": {
+          "claimId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClaimId",
+            "rid": "ri.VerificationGate.claimId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.VerificationGate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.VerificationGate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EvaluatedAt",
+            "rid": "ri.VerificationGate.evaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evidenceHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EvidenceHash",
+            "rid": "ri.VerificationGate.evidenceHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.VerificationGate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.VerificationGate.gateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateResult": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "GateResult",
+            "rid": "ri.VerificationGate.gateResult",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateType",
+            "rid": "ri.VerificationGate.gateType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "GateWeight",
+            "rid": "ri.VerificationGate.gateWeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.VerificationGate.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.VerificationGate.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.VerificationGate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.VerificationGate",
+        "status": "ACTIVE",
+        "titleProperty": "gateId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiMio",
+    "description": "Ontology for the mio verification and accounting backbone of the Energy Order Protocol, tracking flow-improvement claims, §9 verification gates, and org-wide Flowrate accounting.",
+    "displayName": "Mio Flowrate Verification Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mio-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

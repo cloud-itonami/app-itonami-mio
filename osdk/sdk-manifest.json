@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mio-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMio",
+  "ontologySha256": "3495323e1b0564a3b47574bd7674c75f3bd661e1b4e55e15c86c32871c66fda8",
+  "ontologyMetadataSha256": "af88b37a94e4d29d915a9ecef8c6a3877a572e41d8c7dd2293764e6a63487ec8",
+  "sdkTreeSha256": "c2231873c74697aa2c9e7f11852dc15ba71407893d2cd96bffdd8cfc7e224bbd",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8ea7ebad4181afc77b774db2f7904579bbd455ca3c4999feed7c668e2ea53219"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7d641628539ff3a45a84a9b91272913857ca9a544bdd0e81a2ea749782654e68"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "10eb96f68c03563bc74980cd144944f64cf0eccecd146c0ca7f620c667ec1737"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateVerificationGate.ts",
+      "sha256": "e1a3584fb912c5196a79300d063548692dfe3d9b08c130244933763cee7fa77e"
+    },
+    {
+      "path": "sdk/ontology/actions/publishFlowrateReport.ts",
+      "sha256": "39be3ee64bc6878a446bfceb696e50640bc84ea909ef092865a87ab10e946ef2"
+    },
+    {
+      "path": "sdk/ontology/actions/registerActorProfile.ts",
+      "sha256": "638cf0d144b758addff28687b9b8d646c901b5e72293525b661c6e1041584824"
+    },
+    {
+      "path": "sdk/ontology/actions/settleFlowrateAccount.ts",
+      "sha256": "e608aae52cd6340198f7c2f55b5897c623a0a0b063de3b1a241b4a9e2508e5fa"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFlowClaim.ts",
+      "sha256": "17b2d3e67d20bd0b73dde861fd5d7078b07125780e593d8b20884a75d9a8cd67"
+    },
+    {
+      "path": "sdk/ontology/actions/updateLexiconEntry.ts",
+      "sha256": "0e1b2b9666ebcfd8dce63a1086b7338ed5127e66bdc391c2a4983d23a9476f3b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e132f4af50c863268a7eed679131215463465d9720e3bb10ee206dd95b0a448a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b1cf725ea0aeac4d75fc596095b1987afacd5cd2ea818c79262552b201197552"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorProfile.ts",
+      "sha256": "29bd1f94fc1c27a0499cd635e2f4fbda471965c3dd23f63d665862d1061ce8a4"
+    },
+    {
+      "path": "sdk/ontology/objects/FlowImprovementClaim.ts",
+      "sha256": "7d1c1d1b42d30ca139c0801d6c6e090419f4a6cfb424dda0a6a17bb5f61c56a9"
+    },
+    {
+      "path": "sdk/ontology/objects/FlowrateAccount.ts",
+      "sha256": "4bc24de7652fa671b2fc1d3862d11041856d3b885e78cb90f19cccbb0509d7be"
+    },
+    {
+      "path": "sdk/ontology/objects/LexiconEntry.ts",
+      "sha256": "c15b2aebe4fd36036704c39a5d7d7e80a8360eb6770ed7731c08fdb76587af3e"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPublication.ts",
+      "sha256": "5e82e2c138956a7ee25bc68144dae78dc3a411816f3862f7bd3ef036d2eda23c"
+    },
+    {
+      "path": "sdk/ontology/objects/VerificationGate.ts",
+      "sha256": "a5bdd36f6dba4df6c4ca0e66540529c4e2984166c01a252fe59e89f915b5c82d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
