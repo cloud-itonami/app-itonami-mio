@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-mio
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.mioflowrateverification.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-mio")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2307)
+    (:md/sha256 "be204b3fef7ad74904186381056c5768ad874d40e02f25d7f2ff94e8abb01ddb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2428)
+    (:md/sha256 "86f8fb2a5d0591210ae77395b02d76a7e0fcfdfd951935d093ef86f4003c5768"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4116)
+    (:md/sha256 "95f62de381fec6b17bbace0d6e9cd946ac52642996727e27e9779d5fe7284059"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1867)
+    (:md/sha256 "4611cacaaee5a340ba1c655677d3d89ac04eadd3eccc28aeb710c665039645dd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/profiles/zeta/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2664)
+    (:md/sha256 "8f688fd7f4c1105241784eb09c96f980ad2ff33ab2c7ce7797d6569cffa9163c"))
+
+)

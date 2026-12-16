@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FlowImprovementClaim } from './FlowImprovementClaim.js';
+import type { ActorProfile } from './ActorProfile.js';
 import type { SocialPublication } from './SocialPublication.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,45 +18,41 @@ import type {
 
 export namespace FlowrateAccount {
   export type PropertyKeys =
-    | 'accountActive'
-    | 'accountId'
-    | 'claimId'
+    | 'accountOwner'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastAccountedAt'
-    | 'orgUnit'
-    | 'pendingFlowTotal'
-    | 'rewardBalance'
+    | 'lastSettlementTimestamp'
+    | 'ontologyVerificationState'
+    | 'pendingFlowrate'
+    | 'repositoryAnchorId'
+    | 'settledSbtAmount'
+    | 'settlementActive'
+    | 'totalVerifiedFlowrate'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verifiedFlowTotal';
+    | 'validationDigest';
 
   export interface Links {
-    readonly accountingAccount: $SingleLinkAccessor<FlowImprovementClaim>;
-    readonly generatedPublications: SocialPublication.ObjectSet;
+    readonly accountOwnerRef3: $SingleLinkAccessor<ActorProfile>;
+    readonly publishedArtifacts: SocialPublication.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountActive'
+     *   display name: 'AccountOwner'
      */
-    readonly accountActive: $PropType['boolean'] | undefined;
+    readonly accountOwner: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AccountId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accountId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClaimId'
-     */
-    readonly claimId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,6 +68,12 @@ export namespace FlowrateAccount {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -84,27 +86,45 @@ export namespace FlowrateAccount {
     /**
      *   property status: active
      *
-     *   display name: 'LastAccountedAt'
+     *   display name: 'LastSettlementTimestamp'
      */
-    readonly lastAccountedAt: $PropType['timestamp'] | undefined;
+    readonly lastSettlementTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrgUnit'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orgUnit: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PendingFlowTotal'
+     *   display name: 'PendingFlowrate'
      */
-    readonly pendingFlowTotal: $PropType['double'] | undefined;
+    readonly pendingFlowrate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RewardBalance'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rewardBalance: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettledSbtAmount'
+     */
+    readonly settledSbtAmount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SettlementActive'
+     */
+    readonly settlementActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalVerifiedFlowrate'
+     */
+    readonly totalVerifiedFlowrate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -117,12 +137,6 @@ export namespace FlowrateAccount {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedFlowTotal'
-     */
-    readonly verifiedFlowTotal: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,16 +158,16 @@ export interface FlowrateAccount extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FlowrateAccount';
-  primaryKeyApiName: 'accountId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FlowrateAccount.ObjectSet;
     props: FlowrateAccount.Props;
     linksType: FlowrateAccount.Links;
     strictProps: FlowrateAccount.StrictProps;
-    requiredProps: 'accountId';
+    requiredProps: 'entityId';
     apiName: 'FlowrateAccount';
-    description: 'An org-wide Flowrate account that tracks verified useful-flow totals and associated rewards.';
+    description: 'Org-wide Flowrate accounting record tracking verified useful-flow totals and SBT reward allocations.';
     displayName: 'Flowrate Account';
     icon: {
       type: 'blueprint';
@@ -162,37 +176,31 @@ export interface FlowrateAccount extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      accountingAccount: $ObjectMetadata.Link<FlowImprovementClaim, false>;
-      generatedPublications: $ObjectMetadata.Link<SocialPublication, true>;
+      accountOwnerRef3: $ObjectMetadata.Link<ActorProfile, false>;
+      publishedArtifacts: $ObjectMetadata.Link<SocialPublication, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'accountId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountActive'
+       *   display name: 'AccountOwner'
        */
-      accountActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      accountOwner: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AccountId'
+       *   display name: 'CanonicalTargetId'
        */
-      accountId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClaimId'
-       */
-      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +216,12 @@ export interface FlowrateAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -220,27 +234,45 @@ export interface FlowrateAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAccountedAt'
+       *   display name: 'LastSettlementTimestamp'
        */
-      lastAccountedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSettlementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrgUnit'
+       *   display name: 'OntologyVerificationState'
        */
-      orgUnit: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PendingFlowTotal'
+       *   display name: 'PendingFlowrate'
        */
-      pendingFlowTotal: $PropertyDef<'double', 'nullable', 'single'>;
+      pendingFlowrate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RewardBalance'
+       *   display name: 'RepositoryAnchorId'
        */
-      rewardBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettledSbtAmount'
+       */
+      settledSbtAmount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SettlementActive'
+       */
+      settlementActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalVerifiedFlowrate'
+       */
+      totalVerifiedFlowrate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,16 +285,10 @@ export interface FlowrateAccount extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedFlowTotal'
-       */
-      verifiedFlowTotal: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.FlowrateAccount';
     status: 'ACTIVE';
-    titleProperty: 'accountId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +298,7 @@ export const FlowrateAccount = {
   type: 'object',
   apiName: 'FlowrateAccount',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'accountId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FlowrateAccount',

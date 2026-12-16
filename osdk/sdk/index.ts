@@ -15,7 +15,9 @@ export {
   ActorProfile,
   FlowImprovementClaim,
   FlowrateAccount,
+  RepositoryAnchor,
   LexiconEntry,
+  SekaiShushuDomain,
   SocialPublication,
   VerificationGate,
 } from './ontology/objects.js';

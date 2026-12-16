@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishFlowrateReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accountId: {
-      displayName: 'AccountId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    contentHash: {
-      displayName: 'ContentHash';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -35,6 +29,18 @@ export namespace publishFlowrateReport {
       nullable: false;
       type: 'boolean';
     };
+    engagementScore: {
+      displayName: 'EngagementScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,35 +53,41 @@ export namespace publishFlowrateReport {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     publicationActive: {
       displayName: 'PublicationActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    publicationId: {
-      displayName: 'PublicationId';
+    publicationChannel: {
+      displayName: 'PublicationChannel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    publicationType: {
-      displayName: 'PublicationType';
+    publicationDigest: {
+      displayName: 'PublicationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    publishedTimestamp: {
+      displayName: 'PublishedTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    reachCount: {
-      displayName: 'ReachCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace publishFlowrateReport {
   };
 
   /**
-   * Generates and issues a social publication summarizing current flowrate account status and recent verified claims.
+   * Publishes a flowrate accounting report as a social artifact for governance transparency.
    */
   export interface Params {
-    readonly accountId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly contentHash: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly engagementScore?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly publicationActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly publicationId: ActionParam.PrimitiveType<'string'>;
+    readonly publicationChannel: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationType: ActionParam.PrimitiveType<'string'>;
+    readonly publicationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly publishedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly reachCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace publishFlowrateReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates and issues a social publication summarizing current flowrate account status and recent verified claims.
+     * Publishes a flowrate accounting report as a social artifact for governance transparency.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishFlowrateReport.Params,
@@ -140,30 +156,32 @@ export namespace publishFlowrateReport {
 }
 
 /**
- * Generates and issues a social publication summarizing current flowrate account status and recent verified claims.
+ * Publishes a flowrate accounting report as a social artifact for governance transparency.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [accountId]
- * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} [engagementScore]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"boolean">} [publicationActive]
- * @param {ActionParam.PrimitiveType<"string">} publicationId
- * @param {ActionParam.PrimitiveType<"string">} publicationType
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"integer">} [reachCount]
+ * @param {ActionParam.PrimitiveType<"string">} publicationChannel
+ * @param {ActionParam.PrimitiveType<"string">} publicationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishFlowrateReport extends ActionDefinition<publishFlowrateReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishFlowrateReport';
-    description: 'Generates and issues a social publication summarizing current flowrate account status and recent verified claims.';
+    description: 'Publishes a flowrate accounting report as a social artifact for governance transparency.';
     displayName: 'Publish Flowrate Report';
     modifiedEntities: {
       SocialPublication: {

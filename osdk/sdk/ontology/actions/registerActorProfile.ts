@@ -11,18 +11,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerActorProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorActive: {
-      displayName: 'ActorActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    actorId: {
-      displayName: 'ActorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     actorName: {
       displayName: 'ActorName';
       multiplicity: false;
@@ -35,14 +23,8 @@ export namespace registerActorProfile {
       nullable: false;
       type: 'string';
     };
-    claimCount: {
-      displayName: 'ClaimCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    claimId: {
-      displayName: 'ClaimId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,6 +41,12 @@ export namespace registerActorProfile {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -71,11 +59,29 @@ export namespace registerActorProfile {
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    profileActive: {
+      displayName: 'ProfileActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,51 +95,45 @@ export namespace registerActorProfile {
       nullable: false;
       type: 'string';
     };
-    verifiedClaimCount: {
-      displayName: 'VerifiedClaimCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Registers a new actor (tawami, okibi, toi, yudane, or hikari) in the Energy Order Protocol suite with initial claim counters.
+   * Registers a new actor in the Energy Order Protocol suite with validation digest binding and egress posture configuration.
    */
   export interface Params {
-    readonly actorActive?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly actorId: ActionParam.PrimitiveType<'string'>;
-
     readonly actorName: ActionParam.PrimitiveType<'string'>;
 
     readonly actorRole: ActionParam.PrimitiveType<'string'>;
 
-    readonly claimCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly claimId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly profileActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedClaimCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new actor (tawami, okibi, toi, yudane, or hikari) in the Energy Order Protocol suite with initial claim counters.
+     * Registers a new actor in the Energy Order Protocol suite with validation digest binding and egress posture configuration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerActorProfile.Params,
@@ -148,31 +148,31 @@ export namespace registerActorProfile {
 }
 
 /**
- * Registers a new actor (tawami, okibi, toi, yudane, or hikari) in the Energy Order Protocol suite with initial claim counters.
+ * Registers a new actor in the Energy Order Protocol suite with validation digest binding and egress posture configuration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [actorActive]
- * @param {ActionParam.PrimitiveType<"string">} actorId
  * @param {ActionParam.PrimitiveType<"string">} actorName
  * @param {ActionParam.PrimitiveType<"string">} actorRole
- * @param {ActionParam.PrimitiveType<"integer">} claimCount
- * @param {ActionParam.PrimitiveType<"string">} [claimId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [profileActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [verifiedClaimCount]
  */
 export interface registerActorProfile extends ActionDefinition<registerActorProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerActorProfile';
-    description: 'Registers a new actor (tawami, okibi, toi, yudane, or hikari) in the Energy Order Protocol suite with initial claim counters.';
+    description: 'Registers a new actor in the Energy Order Protocol suite with validation digest binding and egress posture configuration.';
     displayName: 'Register Actor Profile';
     modifiedEntities: {
       ActorProfile: {

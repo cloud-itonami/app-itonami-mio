@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FlowImprovementClaim } from './FlowImprovementClaim.js';
+import type { LexiconEntry } from './LexiconEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,34 @@ import type {
 
 export namespace VerificationGate {
   export type PropertyKeys =
-    | 'claimId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'evaluatedAt'
-    | 'evidenceHash'
+    | 'entityId'
+    | 'evaluationTimestamp'
     | 'executionMode'
-    | 'gateId'
+    | 'gateActive'
     | 'gateResult'
+    | 'gateThreshold'
     | 'gateType'
-    | 'gateWeight'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly evaluatedClaim: $SingleLinkAccessor<FlowImprovementClaim>;
+    readonly referencedEntries: LexiconEntry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +61,15 @@ export namespace VerificationGate {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluatedAt'
+     *   display name: 'EntityId'
      */
-    readonly evaluatedAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceHash'
+     *   display name: 'EvaluationTimestamp'
      */
-    readonly evidenceHash: $PropType['string'] | undefined;
+    readonly evaluationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +79,21 @@ export namespace VerificationGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'GateActive'
      */
-    readonly gateId: $PropType['string'];
+    readonly gateActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'GateResult'
      */
-    readonly gateResult: $PropType['boolean'] | undefined;
+    readonly gateResult: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GateThreshold'
+     */
+    readonly gateThreshold: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +103,21 @@ export namespace VerificationGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateWeight'
-     */
-    readonly gateWeight: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,17 +151,17 @@ export interface VerificationGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VerificationGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VerificationGate.ObjectSet;
     props: VerificationGate.Props;
     linksType: VerificationGate.Links;
     strictProps: VerificationGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'VerificationGate';
-    description: 'A gate in the §9 verification pipeline that a flow-improvement claim must pass (baseline, additionality, measurement, double-count-key, leakage).';
-    displayName: '§9 Verification Gate';
+    description: 'A §9 verification gate instance that evaluates a flow-improvement claim against baseline, additionality, measurement, double-count-key, and leakage criteria.';
+    displayName: 'Verification Gate';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +169,25 @@ export interface VerificationGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       evaluatedClaim: $ObjectMetadata.Link<FlowImprovementClaim, false>;
+      referencedEntries: $ObjectMetadata.Link<LexiconEntry, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'CanonicalTargetId'
        */
-      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +203,15 @@ export interface VerificationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluatedAt'
+       *   display name: 'EntityId'
        */
-      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceHash'
+       *   display name: 'EvaluationTimestamp'
        */
-      evidenceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      evaluationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +221,21 @@ export interface VerificationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'GateActive'
        */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      gateActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'GateResult'
        */
-      gateResult: $PropertyDef<'boolean', 'nullable', 'single'>;
+      gateResult: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GateThreshold'
+       */
+      gateThreshold: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +245,21 @@ export interface VerificationGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateWeight'
-       */
-      gateWeight: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +275,7 @@ export interface VerificationGate extends $ObjectTypeDefinition {
     };
     rid: 'ri.VerificationGate';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +285,7 @@ export const VerificationGate = {
   type: 'object',
   apiName: 'VerificationGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VerificationGate',

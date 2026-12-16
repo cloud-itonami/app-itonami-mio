@@ -11,20 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace settleFlowrateAccount {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accountActive: {
-      displayName: 'AccountActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    accountId: {
-      displayName: 'AccountId';
+    accountOwner: {
+      displayName: 'AccountOwner';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    claimId: {
-      displayName: 'ClaimId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -41,6 +35,12 @@ export namespace settleFlowrateAccount {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,28 +53,46 @@ export namespace settleFlowrateAccount {
       nullable: false;
       type: 'string';
     };
-    lastAccountedAt: {
-      displayName: 'LastAccountedAt';
+    lastSettlementTimestamp: {
+      displayName: 'LastSettlementTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    orgUnit: {
-      displayName: 'OrgUnit';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    pendingFlowTotal: {
-      displayName: 'PendingFlowTotal';
+    pendingFlowrate: {
+      displayName: 'PendingFlowrate';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    rewardBalance: {
-      displayName: 'RewardBalance';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    settledSbtAmount: {
+      displayName: 'SettledSbtAmount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    settlementActive: {
+      displayName: 'SettlementActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    totalVerifiedFlowrate: {
+      displayName: 'TotalVerifiedFlowrate';
+      multiplicity: false;
+      nullable: false;
       type: 'double';
     };
     updatedAt: {
@@ -89,51 +107,49 @@ export namespace settleFlowrateAccount {
       nullable: false;
       type: 'string';
     };
-    verifiedFlowTotal: {
-      displayName: 'VerifiedFlowTotal';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Recalculates the verified flow total and reward balance for an account by aggregating all verified claims, updating lastAccountedAt.
+   * Settles verified flowrate into SBT allocations (1 SBT = 1 vote) for the actor's account.
    */
   export interface Params {
-    readonly accountActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly accountOwner: ActionParam.PrimitiveType<'string'>;
 
-    readonly accountId: ActionParam.PrimitiveType<'string'>;
-
-    readonly claimId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastAccountedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastSettlementTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly orgUnit: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pendingFlowTotal: ActionParam.PrimitiveType<'double'>;
+    readonly pendingFlowrate: ActionParam.PrimitiveType<'double'>;
 
-    readonly rewardBalance?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly settledSbtAmount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly settlementActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly totalVerifiedFlowrate: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedFlowTotal: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculates the verified flow total and reward balance for an account by aggregating all verified claims, updating lastAccountedAt.
+     * Settles verified flowrate into SBT allocations (1 SBT = 1 vote) for the actor's account.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: settleFlowrateAccount.Params,
@@ -148,31 +164,33 @@ export namespace settleFlowrateAccount {
 }
 
 /**
- * Recalculates the verified flow total and reward balance for an account by aggregating all verified claims, updating lastAccountedAt.
+ * Settles verified flowrate into SBT allocations (1 SBT = 1 vote) for the actor's account.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [accountActive]
- * @param {ActionParam.PrimitiveType<"string">} accountId
- * @param {ActionParam.PrimitiveType<"string">} [claimId]
+ * @param {ActionParam.PrimitiveType<"string">} accountOwner
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastAccountedAt]
- * @param {ActionParam.PrimitiveType<"string">} orgUnit
- * @param {ActionParam.PrimitiveType<"double">} pendingFlowTotal
- * @param {ActionParam.PrimitiveType<"double">} [rewardBalance]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSettlementTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} pendingFlowrate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [settledSbtAmount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [settlementActive]
+ * @param {ActionParam.PrimitiveType<"double">} totalVerifiedFlowrate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} verifiedFlowTotal
  */
 export interface settleFlowrateAccount extends ActionDefinition<settleFlowrateAccount.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'settleFlowrateAccount';
-    description: 'Recalculates the verified flow total and reward balance for an account by aggregating all verified claims, updating lastAccountedAt.';
+    description: "Settles verified flowrate into SBT allocations (1 SBT = 1 vote) for the actor's account.";
     displayName: 'Settle Flowrate Account';
     modifiedEntities: {
       FlowrateAccount: {

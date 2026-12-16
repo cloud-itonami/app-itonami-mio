@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FlowImprovementClaim } from './FlowImprovementClaim.js';
+import type { VerificationGate } from './VerificationGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,34 @@ import type {
 
 export namespace LexiconEntry {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'definition'
     | 'egressPermitted'
+    | 'entityId'
+    | 'entryActive'
+    | 'entryVersion'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModifiedAt'
-    | 'lexiconId'
+    | 'lastUpdatedTimestamp'
+    | 'lexiconNamespace'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'term'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly applicableEntries: FlowImprovementClaim.ObjectSet;
+    readonly referencingGate: $SingleLinkAccessor<VerificationGate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +66,24 @@ export namespace LexiconEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntryActive'
+     */
+    readonly entryActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntryVersion'
+     */
+    readonly entryVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,15 +96,27 @@ export namespace LexiconEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'LastUpdatedTimestamp'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly lastUpdatedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LexiconId'
+     *   display name: 'LexiconNamespace'
      */
-    readonly lexiconId: $PropType['string'];
+    readonly lexiconNamespace: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +135,6 @@ export namespace LexiconEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +156,16 @@ export interface LexiconEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LexiconEntry';
-  primaryKeyApiName: 'lexiconId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LexiconEntry.ObjectSet;
     props: LexiconEntry.Props;
     linksType: LexiconEntry.Links;
     strictProps: LexiconEntry.StrictProps;
-    requiredProps: 'lexiconId';
+    requiredProps: 'entityId';
     apiName: 'LexiconEntry';
-    description: 'A lexicon entry in the mio kotoba system defining a flow-claim term or concept.';
+    description: 'A kotoba lexicon entry defining domain-specific terms and their semantic bindings within the mio ontology.';
     displayName: 'Lexicon Entry';
     icon: {
       type: 'blueprint';
@@ -146,24 +174,24 @@ export interface LexiconEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableEntries: $ObjectMetadata.Link<FlowImprovementClaim, true>;
+      referencingGate: $ObjectMetadata.Link<VerificationGate, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lexiconId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +213,24 @@ export interface LexiconEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntryActive'
+       */
+      entryActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntryVersion'
+       */
+      entryVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,15 +243,27 @@ export interface LexiconEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'LastUpdatedTimestamp'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LexiconId'
+       *   display name: 'LexiconNamespace'
        */
-      lexiconId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      lexiconNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,16 +282,10 @@ export interface LexiconEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.LexiconEntry';
     status: 'ACTIVE';
-    titleProperty: 'lexiconId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +295,7 @@ export const LexiconEntry = {
   type: 'object',
   apiName: 'LexiconEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lexiconId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LexiconEntry',

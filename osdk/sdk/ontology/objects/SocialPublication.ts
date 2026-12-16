@@ -17,37 +17,33 @@ import type {
 
 export namespace SocialPublication {
   export type PropertyKeys =
-    | 'accountId'
-    | 'contentHash'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'engagementScore'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'publicationActive'
-    | 'publicationId'
-    | 'publicationType'
-    | 'publishedAt'
-    | 'reachCount'
+    | 'publicationChannel'
+    | 'publicationDigest'
+    | 'publishedTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceAccount: $SingleLinkAccessor<FlowrateAccount>;
+    readonly publishingAccount: $SingleLinkAccessor<FlowrateAccount>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccountId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accountId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContentHash'
-     */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,6 +59,18 @@ export namespace SocialPublication {
     /**
      *   property status: active
      *
+     *   display name: 'EngagementScore'
+     */
+    readonly engagementScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +83,39 @@ export namespace SocialPublication {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PublicationActive'
      */
     readonly publicationActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
+     *   display name: 'PublicationChannel'
      */
-    readonly publicationId: $PropType['string'];
+    readonly publicationChannel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationType'
+     *   display name: 'PublicationDigest'
      */
-    readonly publicationType: $PropType['string'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'PublishedTimestamp'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly publishedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReachCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reachCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface SocialPublication extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SocialPublication';
-  primaryKeyApiName: 'publicationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SocialPublication.ObjectSet;
     props: SocialPublication.Props;
     linksType: SocialPublication.Links;
     strictProps: SocialPublication.StrictProps;
-    requiredProps: 'publicationId';
+    requiredProps: 'entityId';
     apiName: 'SocialPublication';
-    description: 'A published social post or report generated from verified flowrate data via the social-publication dependency.';
+    description: 'A published social artifact from the mio actor suite, used for community-facing flowrate reporting and governance transparency.';
     displayName: 'Social Publication';
     icon: {
       type: 'blueprint';
@@ -153,30 +167,24 @@ export interface SocialPublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceAccount: $ObjectMetadata.Link<FlowrateAccount, false>;
+      publishingAccount: $ObjectMetadata.Link<FlowrateAccount, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'publicationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccountId'
+       *   display name: 'CanonicalTargetId'
        */
-      accountId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContentHash'
-       */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,6 +200,18 @@ export interface SocialPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EngagementScore'
+       */
+      engagementScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +224,39 @@ export interface SocialPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PublicationActive'
        */
       publicationActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
+       *   display name: 'PublicationChannel'
        */
-      publicationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      publicationChannel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationType'
+       *   display name: 'PublicationDigest'
        */
-      publicationType: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'PublishedTimestamp'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      publishedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReachCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      reachCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface SocialPublication extends $ObjectTypeDefinition {
     };
     rid: 'ri.SocialPublication';
     status: 'ACTIVE';
-    titleProperty: 'publicationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const SocialPublication = {
   type: 'object',
   apiName: 'SocialPublication',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'publicationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SocialPublication',
