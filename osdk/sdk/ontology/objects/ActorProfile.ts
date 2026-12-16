@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FlowImprovementClaim } from './FlowImprovementClaim.js';
+import type { FlowrateAccount } from './FlowrateAccount.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,38 +20,29 @@ import type {
 
 export namespace ActorProfile {
   export type PropertyKeys =
-    | 'actorActive'
-    | 'actorId'
     | 'actorName'
     | 'actorRole'
-    | 'claimCount'
-    | 'claimId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'profileActive'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verifiedClaimCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly submittingActor: $SingleLinkAccessor<FlowImprovementClaim>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly ownedAccounts: FlowrateAccount.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly submittedClaims: FlowImprovementClaim.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorActive'
-     */
-    readonly actorActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorId'
-     */
-    readonly actorId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,15 +58,9 @@ export namespace ActorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClaimId'
-     */
-    readonly claimId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +76,12 @@ export namespace ActorProfile {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -100,9 +94,27 @@ export namespace ActorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProfileActive'
+     */
+    readonly profileActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,12 +127,6 @@ export namespace ActorProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedClaimCount'
-     */
-    readonly verifiedClaimCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -142,16 +148,16 @@ export interface ActorProfile extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ActorProfile';
-  primaryKeyApiName: 'actorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ActorProfile.ObjectSet;
     props: ActorProfile.Props;
     linksType: ActorProfile.Links;
     strictProps: ActorProfile.StrictProps;
-    requiredProps: 'actorId';
+    requiredProps: 'entityId';
     apiName: 'ActorProfile';
-    description: 'A profile for an actor in the Energy Order Protocol suite (tawami, okibi, toi, yudane, hikari).';
+    description: 'Registered actor in the Energy Order Protocol suite, representing a flow-improvement participant (e.g., tawami, okibi, toi, yudane, hikari).';
     displayName: 'Actor Profile';
     icon: {
       type: 'blueprint';
@@ -160,30 +166,21 @@ export interface ActorProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      submittingActor: $ObjectMetadata.Link<FlowImprovementClaim, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      ownedAccounts: $ObjectMetadata.Link<FlowrateAccount, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      submittedClaims: $ObjectMetadata.Link<FlowImprovementClaim, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'actorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorActive'
-       */
-      actorActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorId'
-       */
-      actorId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +196,9 @@ export interface ActorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimCount'
+       *   display name: 'CanonicalTargetId'
        */
-      claimCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClaimId'
-       */
-      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,6 +214,12 @@ export interface ActorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -235,9 +232,27 @@ export interface ActorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProfileActive'
+       */
+      profileActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,16 +265,10 @@ export interface ActorProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedClaimCount'
-       */
-      verifiedClaimCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ActorProfile';
     status: 'ACTIVE';
-    titleProperty: 'actorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +278,7 @@ export const ActorProfile = {
   type: 'object',
   apiName: 'ActorProfile',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'actorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ActorProfile',

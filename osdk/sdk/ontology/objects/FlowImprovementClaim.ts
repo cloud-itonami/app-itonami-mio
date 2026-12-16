@@ -3,8 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ActorProfile } from './ActorProfile.js';
 import type { VerificationGate } from './VerificationGate.js';
-import type { FlowrateAccount } from './FlowrateAccount.js';
-import type { LexiconEntry } from './LexiconEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,53 +18,53 @@ import type {
 
 export namespace FlowImprovementClaim {
   export type PropertyKeys =
-    | 'baselineReference'
-    | 'claimedFlowDelta'
-    | 'claimId'
-    | 'claimStatus'
+    | 'additionalityScore'
+    | 'baselineFlowrate'
+    | 'canonicalTargetId'
+    | 'claimDigest'
     | 'createdAt'
+    | 'doubleCountKey'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lexiconId'
-    | 'measurementMethod'
-    | 'submittedAt'
-    | 'submittingActor'
+    | 'improvedFlowrate'
+    | 'measurementConfidence'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contributedClaims: FlowrateAccount.ObjectSet;
-    readonly definingEntry: $SingleLinkAccessor<LexiconEntry>;
-    readonly evaluationGates: VerificationGate.ObjectSet;
-    readonly submittedClaims: ActorProfile.ObjectSet;
+    readonly evaluatingGates: VerificationGate.ObjectSet;
+    readonly submittingActor: $SingleLinkAccessor<ActorProfile>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BaselineReference'
+     *   display name: 'AdditionalityScore'
      */
-    readonly baselineReference: $PropType['string'] | undefined;
+    readonly additionalityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimedFlowDelta'
+     *   display name: 'BaselineFlowrate'
      */
-    readonly claimedFlowDelta: $PropType['double'] | undefined;
+    readonly baselineFlowrate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClaimStatus'
+     *   display name: 'ClaimDigest'
      */
-    readonly claimStatus: $PropType['string'] | undefined;
+    readonly claimDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +74,21 @@ export namespace FlowImprovementClaim {
     /**
      *   property status: active
      *
+     *   display name: 'DoubleCountKey'
+     */
+    readonly doubleCountKey: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -94,27 +104,27 @@ export namespace FlowImprovementClaim {
     /**
      *   property status: active
      *
-     *   display name: 'LexiconId'
+     *   display name: 'ImprovedFlowrate'
      */
-    readonly lexiconId: $PropType['string'] | undefined;
+    readonly improvedFlowrate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementMethod'
+     *   display name: 'MeasurementConfidence'
      */
-    readonly measurementMethod: $PropType['string'] | undefined;
+    readonly measurementConfidence: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittingActor'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submittingActor: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,16 +158,16 @@ export interface FlowImprovementClaim extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FlowImprovementClaim';
-  primaryKeyApiName: 'claimId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FlowImprovementClaim.ObjectSet;
     props: FlowImprovementClaim.Props;
     linksType: FlowImprovementClaim.Links;
     strictProps: FlowImprovementClaim.StrictProps;
-    requiredProps: 'claimId';
+    requiredProps: 'entityId';
     apiName: 'FlowImprovementClaim';
-    description: 'A claim submitted by a suite actor (tawami, okibi, toi, or yudane) asserting a measurable energy-flow improvement.';
+    description: 'A claim submitted by an actor asserting a flowrate improvement, subject to §9 verification gates.';
     displayName: 'Flow Improvement Claim';
     icon: {
       type: 'blueprint';
@@ -166,45 +176,43 @@ export interface FlowImprovementClaim extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributedClaims: $ObjectMetadata.Link<FlowrateAccount, true>;
-      definingEntry: $ObjectMetadata.Link<LexiconEntry, false>;
-      evaluationGates: $ObjectMetadata.Link<VerificationGate, true>;
-      submittedClaims: $ObjectMetadata.Link<ActorProfile, true>;
+      evaluatingGates: $ObjectMetadata.Link<VerificationGate, true>;
+      submittingActor: $ObjectMetadata.Link<ActorProfile, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'claimId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BaselineReference'
+       *   display name: 'AdditionalityScore'
        */
-      baselineReference: $PropertyDef<'string', 'nullable', 'single'>;
+      additionalityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimedFlowDelta'
+       *   display name: 'BaselineFlowrate'
        */
-      claimedFlowDelta: $PropertyDef<'double', 'nullable', 'single'>;
+      baselineFlowrate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimId'
+       *   display name: 'CanonicalTargetId'
        */
-      claimId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClaimStatus'
+       *   display name: 'ClaimDigest'
        */
-      claimStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      claimDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,9 +222,21 @@ export interface FlowImprovementClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DoubleCountKey'
+       */
+      doubleCountKey: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,27 +252,27 @@ export interface FlowImprovementClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LexiconId'
+       *   display name: 'ImprovedFlowrate'
        */
-      lexiconId: $PropertyDef<'string', 'nullable', 'single'>;
+      improvedFlowrate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementMethod'
+       *   display name: 'MeasurementConfidence'
        */
-      measurementMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      measurementConfidence: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittingActor'
+       *   display name: 'RepositoryAnchorId'
        */
-      submittingActor: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -268,7 +288,7 @@ export interface FlowImprovementClaim extends $ObjectTypeDefinition {
     };
     rid: 'ri.FlowImprovementClaim';
     status: 'ACTIVE';
-    titleProperty: 'claimId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -278,7 +298,7 @@ export const FlowImprovementClaim = {
   type: 'object',
   apiName: 'FlowImprovementClaim',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'claimId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FlowImprovementClaim',

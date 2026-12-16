@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.mioflowrateverification" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiMio" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Mio Flowrate Verification Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the mio verification and accounting backbone of the Energy Order Protocol, tracking flow-improvement claims, §9 verification gates, and org-wide Flowrate accounting." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Verification and accounting backbone of the Energy Order Protocol, governing flow-improvement claims, actor profiles, and org-wide Flowrate settlement through §9 verification gates." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "mioFlowrateVerificationToRepositoryAnchor",
+    "fromObject": "ActorProfile",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "mioFlowrateVerificationToCanonicalParent",
+    "fromObject": "ActorProfile",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 5 as const;
 export const SDK_PACKAGE_NAME = "@itonami/mio-flowrate-verification-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,37 +39,37 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FlowImprovementClaim": "claimId",
-  "VerificationGate": "gateId",
-  "FlowrateAccount": "accountId",
-  "ActorProfile": "actorId",
-  "SocialPublication": "publicationId",
-  "LexiconEntry": "lexiconId"
+  "ActorProfile": "entityId",
+  "FlowImprovementClaim": "entityId",
+  "FlowrateAccount": "entityId",
+  "VerificationGate": "entityId",
+  "LexiconEntry": "entityId",
+  "SocialPublication": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
+  "register-actor-profile": {
+    "objectType": "ActorProfile",
+    "primaryKey": "entityId"
+  },
   "submit-flow-claim": {
     "objectType": "FlowImprovementClaim",
-    "primaryKey": "claimId"
+    "primaryKey": "entityId"
   },
   "evaluate-verification-gate": {
     "objectType": "VerificationGate",
-    "primaryKey": "gateId"
+    "primaryKey": "entityId"
   },
   "settle-flowrate-account": {
     "objectType": "FlowrateAccount",
-    "primaryKey": "accountId"
+    "primaryKey": "entityId"
   },
   "publish-flowrate-report": {
     "objectType": "SocialPublication",
-    "primaryKey": "publicationId"
-  },
-  "register-actor-profile": {
-    "objectType": "ActorProfile",
-    "primaryKey": "actorId"
+    "primaryKey": "entityId"
   },
   "update-lexicon-entry": {
     "objectType": "LexiconEntry",
-    "primaryKey": "lexiconId"
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

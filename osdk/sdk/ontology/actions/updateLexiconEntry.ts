@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateLexiconEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    category: {
-      displayName: 'Category';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,6 +35,24 @@ export namespace updateLexiconEntry {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    entryActive: {
+      displayName: 'EntryActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    entryVersion: {
+      displayName: 'EntryVersion';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,16 +65,28 @@ export namespace updateLexiconEntry {
       nullable: false;
       type: 'string';
     };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
+    lastUpdatedTimestamp: {
+      displayName: 'LastUpdatedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    lexiconId: {
-      displayName: 'LexiconId';
+    lexiconNamespace: {
+      displayName: 'LexiconNamespace';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     term: {
@@ -77,19 +107,13 @@ export namespace updateLexiconEntry {
       nullable: false;
       type: 'string';
     };
-    version: {
-      displayName: 'Version';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Updates the definition, category, or version of an existing lexicon entry in the mio kotoba system.
+   * Updates a kotoba lexicon entry with revised semantic definition and version increment.
    */
   export interface Params {
-    readonly category: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,27 +121,35 @@ export namespace updateLexiconEntry {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly entryActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly entryVersion?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastUpdatedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lexiconId: ActionParam.PrimitiveType<'string'>;
+    readonly lexiconNamespace: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly term: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly version?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the definition, category, or version of an existing lexicon entry in the mio kotoba system.
+     * Updates a kotoba lexicon entry with revised semantic definition and version increment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateLexiconEntry.Params,
@@ -132,29 +164,33 @@ export namespace updateLexiconEntry {
 }
 
 /**
- * Updates the definition, category, or version of an existing lexicon entry in the mio kotoba system.
+ * Updates a kotoba lexicon entry with revised semantic definition and version increment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} category
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} definition
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"boolean">} [entryActive]
+ * @param {ActionParam.PrimitiveType<"integer">} [entryVersion]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
- * @param {ActionParam.PrimitiveType<"string">} lexiconId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdatedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} lexiconNamespace
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} term
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [version]
  */
 export interface updateLexiconEntry extends ActionDefinition<updateLexiconEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateLexiconEntry';
-    description: 'Updates the definition, category, or version of an existing lexicon entry in the mio kotoba system.';
+    description: 'Updates a kotoba lexicon entry with revised semantic definition and version increment.';
     displayName: 'Update Lexicon Entry';
     modifiedEntities: {
       LexiconEntry: {

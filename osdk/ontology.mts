@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,101 +34,145 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-mio under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objFlowImprovementClaim = defineObject({
-  apiName: "FlowImprovementClaim",
-  displayName: "Flow Improvement Claim",
-  pluralDisplayName: "Flow Improvement Claims",
-  description: "A claim submitted by a suite actor (tawami, okibi, toi, or yudane) asserting a measurable energy-flow improvement.",
-  primaryKeyPropertyApiName: "claimId",
-  titlePropertyApiName: "claimId",
+export const objActorProfile = defineObject({
+  apiName: "ActorProfile",
+  displayName: "Actor Profile",
+  pluralDisplayName: "Actor Profiles",
+  description: "Registered actor in the Energy Order Protocol suite, representing a flow-improvement participant (e.g., tawami, okibi, toi, yudane, hikari).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    claimId: str(),
-    submittingActor: str(),
-    claimedFlowDelta: dbl(),
-    baselineReference: str(),
-    measurementMethod: str(),
-    submittedAt: ts(),
-    claimStatus: str(),
-    lexiconId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    actorName: str(),
+    actorRole: str(),
+    registrationTimestamp: ts(),
+    profileActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objVerificationGate = defineObject({
-  apiName: "VerificationGate",
-  displayName: "§9 Verification Gate",
-  pluralDisplayName: "§9 Verification Gates",
-  description: "A gate in the §9 verification pipeline that a flow-improvement claim must pass (baseline, additionality, measurement, double-count-key, leakage).",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateId",
+export const objFlowImprovementClaim = defineObject({
+  apiName: "FlowImprovementClaim",
+  displayName: "Flow Improvement Claim",
+  pluralDisplayName: "Flow Improvement Claims",
+  description: "A claim submitted by an actor asserting a flowrate improvement, subject to §9 verification gates.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    gateType: str(),
-    gateResult: bool(),
-    evidenceHash: str(),
-    evaluatedAt: ts(),
-    gateWeight: dbl(),
-    claimId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    claimDigest: str(),
+    baselineFlowrate: dbl(),
+    improvedFlowrate: dbl(),
+    additionalityScore: dbl(),
+    measurementConfidence: dbl(),
+    doubleCountKey: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -135,74 +182,52 @@ export const objFlowrateAccount = defineObject({
   apiName: "FlowrateAccount",
   displayName: "Flowrate Account",
   pluralDisplayName: "Flowrate Accounts",
-  description: "An org-wide Flowrate account that tracks verified useful-flow totals and associated rewards.",
-  primaryKeyPropertyApiName: "accountId",
-  titlePropertyApiName: "accountId",
+  description: "Org-wide Flowrate accounting record tracking verified useful-flow totals and SBT reward allocations.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    accountId: str(),
-    orgUnit: str(),
-    verifiedFlowTotal: dbl(),
-    pendingFlowTotal: dbl(),
-    rewardBalance: dbl(),
-    lastAccountedAt: ts(),
-    accountActive: bool(),
-    claimId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    accountOwner: str(),
+    totalVerifiedFlowrate: dbl(),
+    pendingFlowrate: dbl(),
+    settledSbtAmount: int(),
+    lastSettlementTimestamp: ts(),
+    settlementActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objActorProfile = defineObject({
-  apiName: "ActorProfile",
-  displayName: "Actor Profile",
-  pluralDisplayName: "Actor Profiles",
-  description: "A profile for an actor in the Energy Order Protocol suite (tawami, okibi, toi, yudane, hikari).",
-  primaryKeyPropertyApiName: "actorId",
-  titlePropertyApiName: "actorId",
+export const objVerificationGate = defineObject({
+  apiName: "VerificationGate",
+  displayName: "Verification Gate",
+  pluralDisplayName: "Verification Gates",
+  description: "A §9 verification gate instance that evaluates a flow-improvement claim against baseline, additionality, measurement, double-count-key, and leakage criteria.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    actorId: str(),
-    actorName: str(),
-    actorRole: str(),
-    claimCount: int(),
-    verifiedClaimCount: int(),
-    registeredAt: ts(),
-    actorActive: bool(),
-    claimId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSocialPublication = defineObject({
-  apiName: "SocialPublication",
-  displayName: "Social Publication",
-  pluralDisplayName: "Social Publications",
-  description: "A published social post or report generated from verified flowrate data via the social-publication dependency.",
-  primaryKeyPropertyApiName: "publicationId",
-  titlePropertyApiName: "publicationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    publicationId: str(),
-    publicationType: str(),
-    publishedAt: ts(),
-    contentHash: str(),
-    reachCount: int(),
-    publicationActive: bool(),
-    accountId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    gateType: str(),
+    gateThreshold: dbl(),
+    gateResult: str(),
+    evaluationTimestamp: ts(),
+    gateActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -212,30 +237,61 @@ export const objLexiconEntry = defineObject({
   apiName: "LexiconEntry",
   displayName: "Lexicon Entry",
   pluralDisplayName: "Lexicon Entrys",
-  description: "A lexicon entry in the mio kotoba system defining a flow-claim term or concept.",
-  primaryKeyPropertyApiName: "lexiconId",
-  titlePropertyApiName: "lexiconId",
+  description: "A kotoba lexicon entry defining domain-specific terms and their semantic bindings within the mio ontology.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    lexiconId: str(),
+    entityId: str(),
     term: str(),
     definition: str(),
-    category: str(),
-    version: str(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lexiconNamespace: str(),
+    entryVersion: int(),
+    lastUpdatedTimestamp: ts(),
+    entryActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkClaimSubmittedByActor = defineLink({
-  apiName: "claimSubmittedByActor",
+export const objSocialPublication = defineObject({
+  apiName: "SocialPublication",
+  displayName: "Social Publication",
+  pluralDisplayName: "Social Publications",
+  description: "A published social artifact from the mio actor suite, used for community-facing flowrate reporting and governance transparency.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    publicationDigest: str(),
+    publicationChannel: str(),
+    publishedTimestamp: ts(),
+    publicationActive: bool(),
+    engagementScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkActorSubmittedClaims = defineLink({
+  apiName: "actorSubmittedClaims",
   one: {
-    object: objFlowImprovementClaim,
+    object: objActorProfile,
     metadata: {
       apiName: "submittedClaims",
       displayName: "submittedClaims",
@@ -244,7 +300,7 @@ export const linkClaimSubmittedByActor = defineLink({
     },
   },
   toMany: {
-    object: objActorProfile,
+    object: objFlowImprovementClaim,
     metadata: {
       apiName: "submittingActor",
       displayName: "submittingActor",
@@ -252,7 +308,7 @@ export const linkClaimSubmittedByActor = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "claimId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkClaimEvaluatedByGate = defineLink({
@@ -260,9 +316,9 @@ export const linkClaimEvaluatedByGate = defineLink({
   one: {
     object: objFlowImprovementClaim,
     metadata: {
-      apiName: "evaluationGates",
-      displayName: "evaluationGates",
-      pluralDisplayName: "evaluationGates",
+      apiName: "evaluatingGates",
+      displayName: "evaluatingGates",
+      pluralDisplayName: "evaluatingGates",
       visibility: "NORMAL",
     },
   },
@@ -275,89 +331,154 @@ export const linkClaimEvaluatedByGate = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "claimId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkVerifiedClaimFeedsAccount = defineLink({
-  apiName: "verifiedClaimFeedsAccount",
+export const linkActorOwnsAccount = defineLink({
+  apiName: "actorOwnsAccount",
   one: {
-    object: objFlowImprovementClaim,
+    object: objActorProfile,
     metadata: {
-      apiName: "contributedClaims",
-      displayName: "contributedClaims",
-      pluralDisplayName: "contributedClaims",
+      apiName: "ownedAccounts",
+      displayName: "ownedAccounts",
+      pluralDisplayName: "ownedAccounts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFlowrateAccount,
     metadata: {
-      apiName: "accountingAccount",
-      displayName: "accountingAccount",
-      pluralDisplayName: "accountingAccount",
+      apiName: "accountOwnerRef3",
+      displayName: "accountOwnerRef3",
+      pluralDisplayName: "accountOwnerRef3",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "claimId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkAccountGeneratesPublication = defineLink({
-  apiName: "accountGeneratesPublication",
+export const linkAccountPublishesVia = defineLink({
+  apiName: "accountPublishesVia",
   one: {
     object: objFlowrateAccount,
     metadata: {
-      apiName: "generatedPublications",
-      displayName: "generatedPublications",
-      pluralDisplayName: "generatedPublications",
+      apiName: "publishedArtifacts",
+      displayName: "publishedArtifacts",
+      pluralDisplayName: "publishedArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSocialPublication,
     metadata: {
-      apiName: "sourceAccount",
-      displayName: "sourceAccount",
-      pluralDisplayName: "sourceAccount",
+      apiName: "publishingAccount",
+      displayName: "publishingAccount",
+      pluralDisplayName: "publishingAccount",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "accountId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkLexiconDefinesClaimTerm = defineLink({
-  apiName: "lexiconDefinesClaimTerm",
+export const linkGateReferencesLexicon = defineLink({
+  apiName: "gateReferencesLexicon",
   one: {
-    object: objLexiconEntry,
+    object: objVerificationGate,
     metadata: {
-      apiName: "applicableEntries",
-      displayName: "applicableEntries",
-      pluralDisplayName: "applicableEntries",
+      apiName: "referencedEntries",
+      displayName: "referencedEntries",
+      pluralDisplayName: "referencedEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objFlowImprovementClaim,
+    object: objLexiconEntry,
     metadata: {
-      apiName: "definingEntry",
-      displayName: "definingEntry",
-      pluralDisplayName: "definingEntry",
+      apiName: "referencingGate",
+      displayName: "referencingGate",
+      pluralDisplayName: "referencingGate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "lexiconId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "mioFlowrateVerificationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "mioFlowrateVerificationGovernedRecords",
+      displayName: "mioFlowrateVerificationGovernedRecords",
+      pluralDisplayName: "mioFlowrateVerificationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objActorProfile,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "mioFlowrateVerificationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "mioFlowrateVerificationDomainItems",
+      displayName: "mioFlowrateVerificationDomainItems",
+      pluralDisplayName: "mioFlowrateVerificationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objActorProfile,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterActorProfile = defineCreateObjectAction({
+  objectType: objActorProfile,
+  apiName: "register-actor-profile",
+  displayName: "Register Actor Profile",
+  description: "Registers a new actor in the Energy Order Protocol suite with validation digest binding and egress posture configuration.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    actorName: reqStr(),
+    actorRole: reqStr(),
+    registrationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionSubmitFlowClaim = defineCreateObjectAction({
   objectType: objFlowImprovementClaim,
   apiName: "submit-flow-claim",
   displayName: "Submit Flow Improvement Claim",
-  description: "Creates a new flow-improvement claim from an actor, validating the submission against the actor's profile and setting status to pending.",
+  description: "Submits a flow-improvement claim with baseline, additionality, measurement, double-count-key, and leakage parameters for §9 verification.",
   status: "active",
   parameterConfiguration: {
-    claimId: reqStr(),
-    submittingActor: reqStr(),
-    claimedFlowDelta: reqDbl(),
-    baselineReference: reqStr(),
+    entityId: reqStr(),
+    claimDigest: reqStr(),
+    baselineFlowrate: reqDbl(),
+    improvedFlowrate: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -369,14 +490,14 @@ export const actionSubmitFlowClaim = defineCreateObjectAction({
 export const actionEvaluateVerificationGate = defineCreateObjectAction({
   objectType: objVerificationGate,
   apiName: "evaluate-verification-gate",
-  displayName: "Evaluate §9 Verification Gate",
-  description: "Runs a specific §9 gate (baseline, additionality, measurement, double-count-key, or leakage) against a pending claim and records the pass/fail result.",
+  displayName: "Evaluate Verification Gate",
+  description: "Evaluates a §9 verification gate against a submitted flow-improvement claim and records the pass/fail result.",
   status: "active",
   parameterConfiguration: {
-    gateId: reqStr(),
+    entityId: reqStr(),
     gateType: reqStr(),
-    gateResult: reqBool(),
-    evidenceHash: reqStr(),
+    gateThreshold: reqDbl(),
+    gateResult: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -389,13 +510,13 @@ export const actionSettleFlowrateAccount = defineCreateObjectAction({
   objectType: objFlowrateAccount,
   apiName: "settle-flowrate-account",
   displayName: "Settle Flowrate Account",
-  description: "Recalculates the verified flow total and reward balance for an account by aggregating all verified claims, updating lastAccountedAt.",
+  description: "Settles verified flowrate into SBT allocations (1 SBT = 1 vote) for the actor's account.",
   status: "active",
   parameterConfiguration: {
-    accountId: reqStr(),
-    orgUnit: reqStr(),
-    verifiedFlowTotal: reqDbl(),
-    pendingFlowTotal: reqDbl(),
+    entityId: reqStr(),
+    accountOwner: reqStr(),
+    totalVerifiedFlowrate: reqDbl(),
+    pendingFlowrate: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -408,32 +529,13 @@ export const actionPublishFlowrateReport = defineCreateObjectAction({
   objectType: objSocialPublication,
   apiName: "publish-flowrate-report",
   displayName: "Publish Flowrate Report",
-  description: "Generates and issues a social publication summarizing current flowrate account status and recent verified claims.",
+  description: "Publishes a flowrate accounting report as a social artifact for governance transparency.",
   status: "active",
   parameterConfiguration: {
-    publicationId: reqStr(),
-    publicationType: reqStr(),
-    publishedAt: reqTs(),
-    contentHash: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterActorProfile = defineCreateObjectAction({
-  objectType: objActorProfile,
-  apiName: "register-actor-profile",
-  displayName: "Register Actor Profile",
-  description: "Registers a new actor (tawami, okibi, toi, yudane, or hikari) in the Energy Order Protocol suite with initial claim counters.",
-  status: "active",
-  parameterConfiguration: {
-    actorId: reqStr(),
-    actorName: reqStr(),
-    actorRole: reqStr(),
-    claimCount: reqInt(),
+    entityId: reqStr(),
+    publicationDigest: reqStr(),
+    publicationChannel: reqStr(),
+    publishedTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -446,13 +548,13 @@ export const actionUpdateLexiconEntry = defineCreateObjectAction({
   objectType: objLexiconEntry,
   apiName: "update-lexicon-entry",
   displayName: "Update Lexicon Entry",
-  description: "Updates the definition, category, or version of an existing lexicon entry in the mio kotoba system.",
+  description: "Updates a kotoba lexicon entry with revised semantic definition and version increment.",
   status: "active",
   parameterConfiguration: {
-    lexiconId: reqStr(),
+    entityId: reqStr(),
     term: reqStr(),
     definition: reqStr(),
-    category: reqStr(),
+    lexiconNamespace: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

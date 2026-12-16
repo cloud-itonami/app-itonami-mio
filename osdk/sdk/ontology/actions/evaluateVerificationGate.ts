@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateVerificationGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    claimId: {
-      displayName: 'ClaimId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,17 +29,17 @@ export namespace evaluateVerificationGate {
       nullable: false;
       type: 'boolean';
     };
-    evaluatedAt: {
-      displayName: 'EvaluatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    evidenceHash: {
-      displayName: 'EvidenceHash';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    evaluationTimestamp: {
+      displayName: 'EvaluationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,17 +47,23 @@ export namespace evaluateVerificationGate {
       nullable: false;
       type: 'string';
     };
-    gateId: {
-      displayName: 'GateId';
+    gateActive: {
+      displayName: 'GateActive';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
     gateResult: {
       displayName: 'GateResult';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
+    };
+    gateThreshold: {
+      displayName: 'GateThreshold';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     gateType: {
       displayName: 'GateType';
@@ -65,16 +71,22 @@ export namespace evaluateVerificationGate {
       nullable: false;
       type: 'string';
     };
-    gateWeight: {
-      displayName: 'GateWeight';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace evaluateVerificationGate {
   };
 
   /**
-   * Runs a specific §9 gate (baseline, additionality, measurement, double-count-key, or leakage) against a pending claim and records the pass/fail result.
+   * Evaluates a §9 verification gate against a submitted flow-improvement claim and records the pass/fail result.
    */
   export interface Params {
-    readonly claimId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evidenceHash: ActionParam.PrimitiveType<'string'>;
+    readonly evaluationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateId: ActionParam.PrimitiveType<'string'>;
+    readonly gateActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly gateResult: ActionParam.PrimitiveType<'boolean'>;
+    readonly gateResult: ActionParam.PrimitiveType<'string'>;
+
+    readonly gateThreshold: ActionParam.PrimitiveType<'double'>;
 
     readonly gateType: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateWeight?: ActionParam.PrimitiveType<'double'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace evaluateVerificationGate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs a specific §9 gate (baseline, additionality, measurement, double-count-key, or leakage) against a pending claim and records the pass/fail result.
+     * Evaluates a §9 verification gate against a submitted flow-improvement claim and records the pass/fail result.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateVerificationGate.Params,
@@ -140,31 +156,33 @@ export namespace evaluateVerificationGate {
 }
 
 /**
- * Runs a specific §9 gate (baseline, additionality, measurement, double-count-key, or leakage) against a pending claim and records the pass/fail result.
+ * Evaluates a §9 verification gate against a submitted flow-improvement claim and records the pass/fail result.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [claimId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
- * @param {ActionParam.PrimitiveType<"string">} evidenceHash
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [evaluationTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateId
- * @param {ActionParam.PrimitiveType<"boolean">} gateResult
+ * @param {ActionParam.PrimitiveType<"boolean">} [gateActive]
+ * @param {ActionParam.PrimitiveType<"string">} gateResult
+ * @param {ActionParam.PrimitiveType<"double">} gateThreshold
  * @param {ActionParam.PrimitiveType<"string">} gateType
- * @param {ActionParam.PrimitiveType<"double">} [gateWeight]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateVerificationGate extends ActionDefinition<evaluateVerificationGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateVerificationGate';
-    description: 'Runs a specific §9 gate (baseline, additionality, measurement, double-count-key, or leakage) against a pending claim and records the pass/fail result.';
-    displayName: 'Evaluate §9 Verification Gate';
+    description: 'Evaluates a §9 verification gate against a submitted flow-improvement claim and records the pass/fail result.';
+    displayName: 'Evaluate Verification Gate';
     modifiedEntities: {
       VerificationGate: {
         created: true;

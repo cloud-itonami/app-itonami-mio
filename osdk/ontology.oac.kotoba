@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-mio")
   (:iri-base "https://itonami.cloud/ns/mio-flowrate-verification#")
-
-  (class :mio-flowrate-verification/FlowImprovementClaim
-    (:extends [:kotoba/Resource])
-    (:implements [:mio-flowrate-verification/DomainGovernedArtifact])
-    (:primary-key :mio-flowrate-verification/claimId)
-    (:required [:mio-flowrate-verification/claimId :mio-flowrate-verification/submittingActor :mio-flowrate-verification/claimedFlowDelta :mio-flowrate-verification/baselineReference :mio-flowrate-verification/measurementMethod :mio-flowrate-verification/submittedAt :mio-flowrate-verification/claimStatus :mio-flowrate-verification/lexiconId])
-    (:invariant "forall claim in FlowImprovementClaim where claim.claimStatus == 'verified' implies exists g in VerificationGate where g.evaluatedClaim == cl")
-    (:meaning "Enforces that no claim can be settled into a FlowrateAccount unless all five §9 gates (baseline, additionality, measurement, double-count-ke"))
-
-  (class :mio-flowrate-verification/VerificationGate
-    (:extends [:kotoba/Resource])
-    (:implements [:mio-flowrate-verification/DomainGovernedArtifact])
-    (:primary-key :mio-flowrate-verification/gateId)
-    (:required [:mio-flowrate-verification/gateId :mio-flowrate-verification/gateType :mio-flowrate-verification/gateResult :mio-flowrate-verification/evidenceHash :mio-flowrate-verification/evaluatedAt :mio-flowrate-verification/gateWeight :mio-flowrate-verification/claimId])
-    (:invariant "forall actor in ActorProfile where count(c in FlowImprovementClaim where c.submittingActor == actor.actorId and c.claimStatus == 'pending')")
-    (:meaning "Prevents a single ActorProfile from submitting more than a configured number of pending claims simultaneously to avoid gaming the verificati"))
-
-  (class :mio-flowrate-verification/FlowrateAccount
-    (:extends [:kotoba/Resource])
-    (:implements [:mio-flowrate-verification/DomainGovernedArtifact])
-    (:primary-key :mio-flowrate-verification/accountId)
-    (:required [:mio-flowrate-verification/accountId :mio-flowrate-verification/orgUnit :mio-flowrate-verification/verifiedFlowTotal :mio-flowrate-verification/pendingFlowTotal :mio-flowrate-verification/rewardBalance :mio-flowrate-verification/lastAccountedAt :mio-flowrate-verification/accountActive :mio-flowrate-verification/claimId])
-    (:invariant "forall account in FlowrateAccount where account.verifiedFlowTotal >= previousVerifiedFlowTotal(account)")
-    (:meaning "Ensures that the verifiedFlowTotal on a FlowrateAccount never decreases, reflecting the principle that verified flow is permanent once accou"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :mio-flowrate-verification/ActorProfile
     (:extends [:kotoba/Resource])
-    (:implements [:mio-flowrate-verification/DomainGovernedArtifact])
-    (:primary-key :mio-flowrate-verification/actorId)
-    (:required [:mio-flowrate-verification/actorId :mio-flowrate-verification/actorName :mio-flowrate-verification/actorRole :mio-flowrate-verification/claimCount :mio-flowrate-verification/verifiedClaimCount :mio-flowrate-verification/registeredAt :mio-flowrate-verification/actorActive :mio-flowrate-verification/claimId])
-    (:invariant "forall claim in FlowImprovementClaim where claim.measurementMethod references term t implies exists le in LexiconEntry where le.term == t an")
-    (:meaning "Guarantees that all claims referencing a lexicon term use the same version of that term's definition at the time of evaluation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mio-flowrate-verification/entityId)
+    (:required [:mio-flowrate-verification/entityId :mio-flowrate-verification/actorName :mio-flowrate-verification/actorRole :mio-flowrate-verification/registrationTimestamp :mio-flowrate-verification/profileActive])
+    (:invariant "Every FlowImprovementClaim must carry a non-null claimDigest and a valid doubleCountKey before admission to §9 verification.")
+    (:meaning "S-form specification for flow-improvement claims, binding claim structure to kotoba datom schema."))
 
-  (class :mio-flowrate-verification/SocialPublication
+  (class :mio-flowrate-verification/FlowImprovementClaim
     (:extends [:kotoba/Resource])
-    (:implements [:mio-flowrate-verification/DomainGovernedArtifact])
-    (:primary-key :mio-flowrate-verification/publicationId)
-    (:required [:mio-flowrate-verification/publicationId :mio-flowrate-verification/publicationType :mio-flowrate-verification/publishedAt :mio-flowrate-verification/contentHash :mio-flowrate-verification/reachCount :mio-flowrate-verification/publicationActive :mio-flowrate-verification/accountId])
-    (:invariant "forall pub in SocialPublication where pub.publicationActive == true implies exists acc in FlowrateAccount where acc.accountId == pub.sourceA")
-    (:meaning "Ensures that every SocialPublication is traceable to exactly one FlowrateAccount and that its contentHash matches the account state at publi"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mio-flowrate-verification/entityId)
+    (:required [:mio-flowrate-verification/entityId :mio-flowrate-verification/claimDigest :mio-flowrate-verification/baselineFlowrate :mio-flowrate-verification/improvedFlowrate :mio-flowrate-verification/additionalityScore :mio-flowrate-verification/measurementConfidence :mio-flowrate-verification/doubleCountKey])
+    (:invariant "A VerificationGate cannot transition to 'pass' unless all five sub-gates (baseline, additionality, measurement, doubleCountKey, leakage) ind")
+    (:meaning "S-form specification for §9 verification gates, encoding baseline, additionality, measurement, double-count-key, and leakage criteria."))
+
+  (class :mio-flowrate-verification/FlowrateAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mio-flowrate-verification/entityId)
+    (:required [:mio-flowrate-verification/entityId :mio-flowrate-verification/accountOwner :mio-flowrate-verification/totalVerifiedFlowrate :mio-flowrate-verification/pendingFlowrate :mio-flowrate-verification/settledSbtAmount :mio-flowrate-verification/lastSettlementTimestamp :mio-flowrate-verification/settlementActive])
+    (:invariant "totalVerifiedFlowrate must equal the sum of all verified FlowImprovementClaim improvedFlowrate values minus leakageFactor adjustments for th")
+    (:meaning "S-form specification for org-wide Flowrate accounting, tracking verified useful-flow totals and SBT settlement state."))
+
+  (class :mio-flowrate-verification/VerificationGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mio-flowrate-verification/entityId)
+    (:required [:mio-flowrate-verification/entityId :mio-flowrate-verification/gateType :mio-flowrate-verification/gateThreshold :mio-flowrate-verification/gateResult :mio-flowrate-verification/evaluationTimestamp :mio-flowrate-verification/gateActive])
+    (:invariant "An ActorProfile with egressPermitted=false must not have any active FlowImprovementClaims in 'submitted' status.")
+    (:meaning "S-form specification for actor registration and lifecycle management within the Energy Order Protocol."))
 
   (class :mio-flowrate-verification/LexiconEntry
     (:extends [:kotoba/Resource])
-    (:implements [:mio-flowrate-verification/DomainGovernedArtifact])
-    (:primary-key :mio-flowrate-verification/lexiconId)
-    (:required [:mio-flowrate-verification/lexiconId :mio-flowrate-verification/term :mio-flowrate-verification/definition :mio-flowrate-verification/category :mio-flowrate-verification/version :mio-flowrate-verification/lastModifiedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A lexicon entry in the mio kotoba system defining a flow-claim term or concept."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mio-flowrate-verification/entityId)
+    (:required [:mio-flowrate-verification/entityId :mio-flowrate-verification/term :mio-flowrate-verification/definition :mio-flowrate-verification/lexiconNamespace :mio-flowrate-verification/entryVersion :mio-flowrate-verification/lastUpdatedTimestamp :mio-flowrate-verification/entryActive])
+    (:invariant "A LexiconEntry in namespace 'mio.kotoba' must have entryVersion > 0 and a non-empty definition string.")
+    (:meaning "S-form specification for kotoba lexicon entries, binding domain terms to semantic definitions."))
 
-  (relation :mio-flowrate-verification/claimSubmittedByActor
-    (:from :mio-flowrate-verification/FlowImprovementClaim)
-    (:to :mio-flowrate-verification/ActorProfile)
-    (:foreign-key :mio-flowrate-verification/claimId))
+  (class :mio-flowrate-verification/SocialPublication
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mio-flowrate-verification/entityId)
+    (:required [:mio-flowrate-verification/entityId :mio-flowrate-verification/publicationDigest :mio-flowrate-verification/publicationChannel :mio-flowrate-verification/publishedTimestamp :mio-flowrate-verification/publicationActive :mio-flowrate-verification/engagementScore])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A published social artifact from the mio actor suite, used for community-facing flowrate reporting and governance transparency."))
+
+  (relation :mio-flowrate-verification/actorSubmittedClaims
+    (:from :mio-flowrate-verification/ActorProfile)
+    (:to :mio-flowrate-verification/FlowImprovementClaim)
+    (:foreign-key :mio-flowrate-verification/entityId))
 
   (relation :mio-flowrate-verification/claimEvaluatedByGate
     (:from :mio-flowrate-verification/FlowImprovementClaim)
     (:to :mio-flowrate-verification/VerificationGate)
-    (:foreign-key :mio-flowrate-verification/claimId))
+    (:foreign-key :mio-flowrate-verification/entityId))
 
-  (relation :mio-flowrate-verification/verifiedClaimFeedsAccount
-    (:from :mio-flowrate-verification/FlowImprovementClaim)
+  (relation :mio-flowrate-verification/actorOwnsAccount
+    (:from :mio-flowrate-verification/ActorProfile)
     (:to :mio-flowrate-verification/FlowrateAccount)
-    (:foreign-key :mio-flowrate-verification/claimId))
+    (:foreign-key :mio-flowrate-verification/entityId))
 
-  (relation :mio-flowrate-verification/accountGeneratesPublication
+  (relation :mio-flowrate-verification/accountPublishesVia
     (:from :mio-flowrate-verification/FlowrateAccount)
     (:to :mio-flowrate-verification/SocialPublication)
-    (:foreign-key :mio-flowrate-verification/accountId))
+    (:foreign-key :mio-flowrate-verification/entityId))
 
-  (relation :mio-flowrate-verification/lexiconDefinesClaimTerm
-    (:from :mio-flowrate-verification/LexiconEntry)
-    (:to :mio-flowrate-verification/FlowImprovementClaim)
-    (:foreign-key :mio-flowrate-verification/lexiconId))
+  (relation :mio-flowrate-verification/gateReferencesLexicon
+    (:from :mio-flowrate-verification/VerificationGate)
+    (:to :mio-flowrate-verification/LexiconEntry)
+    (:foreign-key :mio-flowrate-verification/entityId))
 
-  (action :mio-flowrate-verification/submit-flow-claim
-    (:target :mio-flowrate-verification/FlowImprovementClaim)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates a new flow-improvement claim from an actor, validating the submission against the actor's profile and setting status to pending."))
+  (cross-relation :mio-flowrate-verification/mioFlowrateVerificationToRepositoryAnchor
+    (:from :mio-flowrate-verification/ActorProfile)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :mio-flowrate-verification/repositoryAnchorId))
 
-  (action :mio-flowrate-verification/evaluate-verification-gate
-    (:target :mio-flowrate-verification/VerificationGate)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Runs a specific §9 gate (baseline, additionality, measurement, double-count-key, or leakage) against a pending claim and records the pass/fail result."))
-
-  (action :mio-flowrate-verification/settle-flowrate-account
-    (:target :mio-flowrate-verification/FlowrateAccount)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Recalculates the verified flow total and reward balance for an account by aggregating all verified claims, updating lastAccountedAt."))
-
-  (action :mio-flowrate-verification/publish-flowrate-report
-    (:target :mio-flowrate-verification/SocialPublication)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Generates and issues a social publication summarizing current flowrate account status and recent verified claims."))
+  (cross-relation :mio-flowrate-verification/mioFlowrateVerificationToCanonicalParent
+    (:from :mio-flowrate-verification/ActorProfile)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :mio-flowrate-verification/canonicalTargetId))
 
   (action :mio-flowrate-verification/register-actor-profile
     (:target :mio-flowrate-verification/ActorProfile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new actor (tawami, okibi, toi, yudane, or hikari) in the Energy Order Protocol suite with initial claim counters."))
+    (:meaning "Registers a new actor in the Energy Order Protocol suite with validation digest binding and egress posture configuration."))
+
+  (action :mio-flowrate-verification/submit-flow-claim
+    (:target :mio-flowrate-verification/FlowImprovementClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a flow-improvement claim with baseline, additionality, measurement, double-count-key, and leakage parameters for §9 verification."))
+
+  (action :mio-flowrate-verification/evaluate-verification-gate
+    (:target :mio-flowrate-verification/VerificationGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates a §9 verification gate against a submitted flow-improvement claim and records the pass/fail result."))
+
+  (action :mio-flowrate-verification/settle-flowrate-account
+    (:target :mio-flowrate-verification/FlowrateAccount)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Settles verified flowrate into SBT allocations (1 SBT = 1 vote) for the actor's account."))
+
+  (action :mio-flowrate-verification/publish-flowrate-report
+    (:target :mio-flowrate-verification/SocialPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a flowrate accounting report as a social artifact for governance transparency."))
 
   (action :mio-flowrate-verification/update-lexicon-entry
     (:target :mio-flowrate-verification/LexiconEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the definition, category, or version of an existing lexicon entry in the mio kotoba system."))
+    (:meaning "Updates a kotoba lexicon entry with revised semantic definition and version increment."))
 
 )
